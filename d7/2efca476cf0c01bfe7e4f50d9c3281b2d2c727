@@ -1,0 +1,24 @@
+.gitignore
+  h_7b60101b83264f 33-34
+.mage/magefile.go
+  h_7b60101b83264f 1-4
+.vscode/settings.json
+  h_7b60101b83264f 1-37
+go.mod
+  h_7b60101b83264f 1-5
+go.sum
+  h_7b60101b83264f 1-2
+main.go
+  h_7b60101b83264f 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d72efca476cf0c01bfe7e4f50d9c3281b2d2c727",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
