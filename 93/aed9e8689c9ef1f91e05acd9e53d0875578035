@@ -1,0 +1,14 @@
+internal/apperr/errors.go
+  h_7b60101b83264f 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "93aed9e8689c9ef1f91e05acd9e53d0875578035",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
