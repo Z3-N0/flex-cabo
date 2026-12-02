@@ -1,0 +1,14 @@
+.golangci.yml
+  h_7b60101b83264f 4,6-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35a569c5c260433b59dcb2f49bf72626034151e9",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
