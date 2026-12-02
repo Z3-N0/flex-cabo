@@ -28,7 +28,7 @@ type Kind interface {
 // New constructs a new custom Error
 func New(op string, kind Kind, msg string, err error) error {
 	if len(op) == 0 {
-		panic("calling errors.New() with no op or msg")
+		panic("calling apperr.New: op is required")
 	}
 	return &Error{op: op, kind: kind, msg: msg, err: err}
 }
