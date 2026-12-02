@@ -1,0 +1,34 @@
+internal/apperr/errors_test.go
+  s_c5e4d926d70320::t_5aff6f4f35d155 1-122
+internal/apperr/errcode/errcode.go
+  h_7b60101b83264f 1-15
+internal/apperr/errors.go
+  h_7b60101b83264f 1-83
+go.mod
+  h_7b60101b83264f 5-11
+go.sum
+  h_7b60101b83264f 1-8
+internal/apperr/errcode/errcode_string.go
+  h_7b60101b83264f 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d14d8c8953a71956fba6e3bde4e08b31b6a4b57b",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_c5e4d926d70320": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4ad1a1a-e1df-4729-baa1-50d8b7449068",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
