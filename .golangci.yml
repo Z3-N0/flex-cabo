@@ -1,15 +1,15 @@
 version: "2"
 
 linters:
-  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  default: standard
   enable:
-    - gosec         # security: missing timeouts, weak crypto, file perms
-    - bodyclose     # unclosed http response bodies
-    - noctx         # http requests without context
-    - errorlint     # wrapped-error comparisons (errors.Is/As)
-    - sqlclosecheck # unclosed sql rows/statements
-    - rowserrcheck  # unchecked rows.Err()
-    - unconvert     # redundant type conversions
+    - gosec
+    - bodyclose
+    - noctx
+    - errorlint
+    - sqlclosecheck
+    - rowserrcheck
+    - unconvert
     - misspell
   exclusions:
     rules:
