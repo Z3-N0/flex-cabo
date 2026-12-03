@@ -1,0 +1,33 @@
+internal/server/server_test.go
+  s_11bbe34faebbea::t_845ad364f8be88 1-26,31,33-35,37,39,41-68,73-101,103-105,108-116,120-142,144-165
+  s_11bbe34faebbea::t_d0ea5d88c44835 27-30,32,36,38,40,69-72,102,106-107,117-119,143
+internal/server/server.go
+  s_11bbe34faebbea::t_ab7f99e7caffb9 1,6,11-12,18,20-21,23,26-28,30,33,45-46,48,52-53,57-59,63-66,69,71,74-86,88-95
+  h_7b60101b83264f 2-5,7-10,13-17,19,22,24-25,29,31-32,34-44,47,49-51,54-56,60-62,67-68,70,72-73,87,96-97
+internal/server/daemon/daemon.go
+  h_7b60101b83264f 3-9,12-17,19-20,24,27-31,33-35
+  s_11bbe34faebbea::t_f3bfaab6b1546f 1-2,10-11,18,21-23,25-26,32
+main.go
+  s_11bbe34faebbea::t_ff7fcb3b217a84 15,71,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "15a1e4114f65b16e50761f949ccb73fc68e6d094",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_11bbe34faebbea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "793dd864-674e-411c-b6b4-a6a3beb06be5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
