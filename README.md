@@ -48,6 +48,11 @@ Two JSON files. Fields missing from a file keep their defaults, and unknown fiel
 | `listenAddr` | `127.0.0.1:8080` | Address to listen on. The default only accepts connections from the same machine, which is all a local Cloudflare Tunnel needs. |
 | `sessionTTL` | `168h` | How long a login stays valid (Go duration syntax). |
 | `logLevel` | `info` | One of `trace`, `debug`, `info`, `warn`, `error`. |
+| `timeouts.readHeader` | `5s` | Max time to read request headers. |
+| `timeouts.read` | `15s` | Max time to read a whole request, body included. |
+| `timeouts.write` | `15s` | Max time to write a response. |
+| `timeouts.idle` | `60s` | How long an idle keep-alive connection stays open. |
+| `timeouts.shutdown` | `10s` | On Ctrl+C / SIGTERM, how long to wait for in-flight requests before closing them. |
 
 **`config/infraconfig.json`**: where things live on disk. Relative paths are resolved from the directory you start the program in.
 

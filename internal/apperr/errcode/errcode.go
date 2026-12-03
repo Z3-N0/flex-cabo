@@ -8,6 +8,8 @@ const (
 	EInternal ErrCode = iota
 	EConfigLoadFailed
 	EConfigInvalid
+	EServerListenFailed
+	EServerShutdownFailed
 )
 
 func (ec ErrCode) ErrorCode() uint32 {

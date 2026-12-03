@@ -31,22 +31,39 @@ func TestLoadApp(t *testing.T) {
 		wantKind errcode.ErrCode
 	}{
 		{
-			name:    "all fields",
-			content: `{"listenAddr": "0.0.0.0:9000", "sessionTTL": "1h", "logLevel": "debug"}`,
+			name: "all fields",
+			content: `{"listenAddr": "0.0.0.0:9000", "sessionTTL": "1h", "logLevel": "debug",
+				"timeouts": {"readHeader": "1s", "read": "2s", "write": "3s", "idle": "4s", "shutdown": "5s"}}`,
 			want: &App{
 				ListenAddr: "0.0.0.0:9000",
 				SessionTTL: Duration{time.Hour},
 				LogLevel:   LogLevel{flexlog.LevelDebug},
+				Timeouts: Timeouts{
+					ReadHeader: Duration{time.Second},
+					Read:       Duration{2 * time.Second},
+					Write:      Duration{3 * time.Second},
+					Idle:       Duration{4 * time.Second},
+					Shutdown:   Duration{5 * time.Second},
+				},
 			},
 		},
 		{
 			name:    "missing fields keep defaults",
 			content: `{"logLevel": "warn"}`,
-			want: &App{
-				ListenAddr: "127.0.0.1:8080",
-				SessionTTL: Duration{168 * time.Hour},
-				LogLevel:   LogLevel{flexlog.LevelWarn},
-			},
+			want: func() *App {
+				a := DefaultApp()
+				a.LogLevel = LogLevel{flexlog.LevelWarn}
+				return &a
+			}(),
+		},
+		{
+			name:    "partial timeouts keep other defaults",
+			content: `{"timeouts": {"idle": "2m"}}`,
+			want: func() *App {
+				a := DefaultApp()
+				a.Timeouts.Idle = Duration{2 * time.Minute}
+				return &a
+			}(),
 		},
 		{
 			name:    "empty object is all defaults",
@@ -61,6 +78,12 @@ func TestLoadApp(t *testing.T) {
 		{name: "listenAddr without port", content: `{"listenAddr": "127.0.0.1"}`, wantKind: errcode.EConfigInvalid},
 		{name: "zero sessionTTL", content: `{"sessionTTL": "0s"}`, wantKind: errcode.EConfigInvalid},
 		{name: "negative sessionTTL", content: `{"sessionTTL": "-1h"}`, wantKind: errcode.EConfigInvalid},
+		{name: "unknown timeouts field", content: `{"timeouts": {"wirte": "1s"}}`, wantKind: errcode.EConfigLoadFailed},
+		{name: "zero readHeader timeout", content: `{"timeouts": {"readHeader": "0s"}}`, wantKind: errcode.EConfigInvalid},
+		{name: "zero read timeout", content: `{"timeouts": {"read": "0s"}}`, wantKind: errcode.EConfigInvalid},
+		{name: "zero write timeout", content: `{"timeouts": {"write": "0s"}}`, wantKind: errcode.EConfigInvalid},
+		{name: "zero idle timeout", content: `{"timeouts": {"idle": "0s"}}`, wantKind: errcode.EConfigInvalid},
+		{name: "negative shutdown timeout", content: `{"timeouts": {"shutdown": "-1s"}}`, wantKind: errcode.EConfigInvalid},
 	}
 
 	for _, tt := range tests {
