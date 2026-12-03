@@ -1,31 +1,74 @@
 package main
 
 import (
-	"time"
+	"context"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"syscall"
+
+	"github.com/Z3-N0/flexlog/v2"
+
+	"github.com/Z3-N0/flex-cabo/internal/config"
 )
 
-const (
-	defaultSessionTimeout = 15 * time.Minute
-	defaultPort           = "8080"
-)
+// version is overwritten at release time via -ldflags "-X main.version=...".
+var version = "dev"
 
-type Params struct {
-	AppConfigPath   string
-	InfraConfigPath string
-	SessionTimeout  time.
-	Mode            string
-	StdErrFlag      bool
-	TraceFlag       bool
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, "flex-cabo:", err)
+		os.Exit(1)
+	}
 }
 
-func main(){
-	Params := ParseFlags()
-	if err:= appconfig.
+func run() error {
+	appPath := flag.String("appconfig", config.DefaultAppPath, "path to app config JSON")
+	infraPath := flag.String("infraconfig", config.DefaultInfraPath, "path to infra config JSON")
+	showVersion := flag.Bool("version", false, "print version and exit")
+	flag.Parse()
 
+	if *showVersion {
+		fmt.Println(version)
+		return nil
+	}
 
-}
+	appConfig, err := config.LoadApp(*appPath)
+	if err != nil {
+		return err
+	}
+	infraConfig, err := config.LoadInfra(*infraPath)
+	if err != nil {
+		return err
+	}
 
+	if err := os.MkdirAll(infraConfig.LogDir, 0o750); err != nil {
+		return fmt.Errorf("create log dir: %w", err)
+	}
+	fileSink, err := flexlog.NewFileSink(filepath.Join(infraConfig.LogDir, "cabo.log"))
+	if err != nil {
+		return fmt.Errorf("open log file: %w", err)
+	}
 
-func ParseFlags() *Params{
-	return &Params{}
+	logger := flexlog.New(
+		flexlog.WithLevel(appConfig.LogLevel.Level),
+		flexlog.WithSink(flexlog.Stdout),
+		flexlog.WithSink(fileSink),
+		flexlog.WithTimeFormat(flexlog.TimeRFC3339),
+	)
+	defer func() {
+		if err := logger.Close(); err != nil {
+			fmt.Fprintln(os.Stderr, "close logger:", err)
+		}
+	}()
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	logger.Info(ctx, "starting flex-cabo", "version", version, "listenAddr", appConfig.ListenAddr)
+
+	// next: return daemon.Start(ctx, logger, appConfig, infraConfig)
+	return nil
 }
