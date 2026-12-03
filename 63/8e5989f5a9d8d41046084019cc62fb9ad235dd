@@ -1,0 +1,24 @@
+go.mod
+  s_c5e4d926d70320::t_88764d5b673278 5-8
+  s_c5e4d926d70320::t_52e8737e57199f 16-19
+magefiles/magefile.go
+  s_c5e4d926d70320::t_ad54ecf00302ff 3-82
+go.sum
+  s_c5e4d926d70320::t_a13b93b732199d 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "638e5989f5a9d8d41046084019cc62fb9ad235dd",
+  "prompts": {},
+  "sessions": {
+    "s_c5e4d926d70320": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a4ad1a1a-e1df-4729-baa1-50d8b7449068",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
