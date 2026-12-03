@@ -1,0 +1,5 @@
+{
+  "listenAddr": "127.0.0.1:8080",
+  "sessionTTL": "168h",
+  "logLevel": "info"
+}
