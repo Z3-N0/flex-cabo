@@ -34,3 +34,7 @@ go.work.sum
 .mage/
 data/
 logs/
+
+# Build output
+/flex-cabo
+dist/
