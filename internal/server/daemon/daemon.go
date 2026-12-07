@@ -1,10 +1,7 @@
-// Package daemon is the composition root: it creates every dependency and
-// wires them together.
 package daemon
 
 import (
 	"context"
-	"net/http"
 	"os"
 
 	"github.com/Z3-N0/flexlog/v2"
@@ -13,6 +10,7 @@ import (
 	"github.com/Z3-N0/flex-cabo/internal/apperr/errcode"
 	"github.com/Z3-N0/flex-cabo/internal/config"
 	"github.com/Z3-N0/flex-cabo/internal/server"
+	"github.com/Z3-N0/flex-cabo/internal/web"
 )
 
 // Start builds the app and runs the HTTP server until ctx is cancelled.
@@ -23,9 +21,12 @@ func Start(ctx context.Context, logger *flexlog.Logger, appCfg *config.App, infr
 		return apperr.New(op, errcode.EInternal, "create data dir", err)
 	}
 
-	mux := http.NewServeMux() // replaced by the web app in the next step
+	handler, err := web.New(logger)
+	if err != nil {
+		return err
+	}
 
-	srv, err := server.New(ctx, appCfg.ListenAddr, appCfg.Timeouts, mux, logger)
+	srv, err := server.New(ctx, appCfg.ListenAddr, appCfg.Timeouts, handler, logger)
 	if err != nil {
 		return err
 	}
