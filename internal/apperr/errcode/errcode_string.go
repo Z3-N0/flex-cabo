@@ -13,11 +13,12 @@ func _() {
 	_ = x[EConfigInvalid-2]
 	_ = x[EServerListenFailed-3]
 	_ = x[EServerShutdownFailed-4]
+	_ = x[EWebInitFailed-5]
 }
 
-const _ErrCode_name = "EInternalEConfigLoadFailedEConfigInvalidEServerListenFailedEServerShutdownFailed"
+const _ErrCode_name = "EInternalEConfigLoadFailedEConfigInvalidEServerListenFailedEServerShutdownFailedEWebInitFailed"
 
-var _ErrCode_index = [...]uint8{0, 9, 26, 40, 59, 80}
+var _ErrCode_index = [...]uint8{0, 9, 26, 40, 59, 80, 94}
 
 func (i ErrCode) String() string {
 	idx := int(i) - 0

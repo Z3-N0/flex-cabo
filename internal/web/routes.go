@@ -2,8 +2,9 @@ package web
 
 import "net/http"
 
-// registerRoutes is the single place where all routes are defined.
-func registerRoutes(mux *http.ServeMux) {
-	// Pages and /assets/ are added with the templates.
-	_ = mux
+// routes is the single place where all routes are defined.
+func (a *app) routes(mux *http.ServeMux) {
+	// {$} matches exactly "/"; plain "/" would match every path.
+	// "GET" also allows HEAD; other methods get 405.
+	mux.HandleFunc("GET /{$}", a.home)
 }

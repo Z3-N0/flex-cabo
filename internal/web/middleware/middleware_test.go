@@ -99,10 +99,12 @@ func TestSecurityHeaders(t *testing.T) {
 	SecurityHeaders(http.NotFoundHandler()).ServeHTTP(rec, newReq(t))
 
 	for k, want := range map[string]string{
-		"X-Content-Type-Options": "nosniff",
-		"Referrer-Policy":        "same-origin",
-		"X-Frame-Options":        "DENY",
-		"Permissions-Policy":     "camera=(), microphone=(), geolocation=()",
+		"X-Content-Type-Options":  "nosniff",
+		"Referrer-Policy":         "same-origin",
+		"X-Frame-Options":         "DENY",
+		"Permissions-Policy":      "camera=(), microphone=(), geolocation=()",
+		"Content-Security-Policy": csp,
+		"X-Robots-Tag":            "noindex",
 	} {
 		if got := rec.Header().Get(k); got != want {
 			t.Errorf("%s = %q, want %q", k, got, want)

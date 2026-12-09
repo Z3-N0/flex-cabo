@@ -10,6 +10,7 @@ const (
 	EConfigInvalid
 	EServerListenFailed
 	EServerShutdownFailed
+	EWebInitFailed
 )
 
 func (ec ErrCode) ErrorCode() uint32 {

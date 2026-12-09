@@ -1,0 +1,14 @@
+{{define "base"}}<!doctype html>
+<html lang="{{.Lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{{template "title" .}} · {{.T "app.name"}}</title>
+  </head>
+  <body>
+    <header>{{.T "app.name"}}</header>
+    <main id="main">{{template "content" .}}</main>
+  </body>
+</html>
+{{end}}
