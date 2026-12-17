@@ -1,0 +1,24 @@
+main.go
+  s_11bbe34faebbea::t_ea7d2249b51e95 14-15,31-32,53,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3743f97d3b26e55809adbb5ffe5af2e162363675",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_11bbe34faebbea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "793dd864-674e-411c-b6b4-a6a3beb06be5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
