@@ -3,6 +3,7 @@ package daemon
 import (
 	"context"
 	"os"
+	"path/filepath"
 
 	"github.com/Z3-N0/flexlog/v2"
 
@@ -10,6 +11,7 @@ import (
 	"github.com/Z3-N0/flex-cabo/internal/apperr/errcode"
 	"github.com/Z3-N0/flex-cabo/internal/config"
 	"github.com/Z3-N0/flex-cabo/internal/server"
+	"github.com/Z3-N0/flex-cabo/internal/store"
 	"github.com/Z3-N0/flex-cabo/internal/web"
 	"github.com/Z3-N0/flex-cabo/internal/web/session"
 )
@@ -21,6 +23,16 @@ func Start(ctx context.Context, logger *flexlog.Logger, appCfg *config.App, infr
 	if err := os.MkdirAll(infraCfg.DataDir, 0o750); err != nil {
 		return apperr.New(op, errcode.EInternal, "create data dir", err)
 	}
+
+	st, err := store.Open(ctx, filepath.Join(infraCfg.DataDir, "cabo.db"))
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err := st.Close(); err != nil {
+			logger.Error(ctx, "close store", "err", err.Error())
+		}
+	}()
 
 	sessions := session.NewManager(appCfg.SessionTTL.Duration)
 	go sessions.Run(ctx) // cleanup loop; stops when ctx is cancelled
