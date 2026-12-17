@@ -34,6 +34,14 @@ jobs:
       - name: Build CSS
         run: go tool mage css
 
+      # Fails if a query, migration or error code changed without regenerating
+      # (sqlc + stringer). Compiles sqlc on the fly, so this step takes ~1 min.
+      - name: Check generated code is up to date
+        run: |
+          go generate ./...
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
       - name: Check go mod tidy
         run: |
           go mod tidy
