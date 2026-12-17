@@ -6,18 +6,20 @@ import (
 	"github.com/Z3-N0/flexlog/v2"
 
 	"github.com/Z3-N0/flex-cabo/internal/web/middleware"
+	"github.com/Z3-N0/flex-cabo/internal/web/session"
 )
 
 // app holds what handlers need. It grows with each step (sessions, store, hub).
 type app struct {
-	logger *flexlog.Logger
-	views  *renderer
-	assets http.Handler
+	logger   *flexlog.Logger
+	views    *renderer
+	assets   http.Handler
+	sessions *session.Manager
 }
 
 // New builds the app's HTTP handler. It fails if templates, translations or
 // assets can't be loaded.
-func New(logger *flexlog.Logger) (http.Handler, error) {
+func New(logger *flexlog.Logger, sessions *session.Manager) (http.Handler, error) {
 	bundle, err := newBundle()
 	if err != nil {
 		return nil, err
@@ -32,7 +34,7 @@ func New(logger *flexlog.Logger) (http.Handler, error) {
 		return nil, err
 	}
 
-	a := &app{logger: logger, views: views, assets: assetsHandler}
+	a := &app{logger: logger, views: views, assets: assetsHandler, sessions: sessions}
 	mux := http.NewServeMux()
 	a.routes(mux)
 
@@ -41,5 +43,8 @@ func New(logger *flexlog.Logger) (http.Handler, error) {
 		middleware.Logging(logger), // outside Recover, so the 500 from a panic is logged
 		middleware.Recover(logger),
 		middleware.SecurityHeaders,
+		// CSRF: rejects cross-site POST/PUT/DELETE using the browser's
+		// Sec-Fetch-Site header (falls back to Origin vs Host). No tokens needed.
+		http.NewCrossOriginProtection().Handler,
 	), nil
 }

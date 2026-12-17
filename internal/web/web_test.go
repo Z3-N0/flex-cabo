@@ -6,9 +6,12 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/Z3-N0/flexlog/v2"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
+
+	"github.com/Z3-N0/flex-cabo/internal/web/session"
 )
 
 func testLogger() *flexlog.Logger {
@@ -17,7 +20,7 @@ func testLogger() *flexlog.Logger {
 
 func newTestApp(t *testing.T) http.Handler {
 	t.Helper()
-	h, err := New(testLogger())
+	h, err := New(testLogger(), session.NewManager(time.Hour))
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
@@ -158,5 +161,19 @@ func TestAssets(t *testing.T) {
 				t.Error("empty body")
 			}
 		})
+	}
+}
+
+func TestCrossOriginPostRejected(t *testing.T) {
+	h := newTestApp(t)
+
+	cross := do(t, h, http.MethodPost, "/", map[string]string{"Sec-Fetch-Site": "cross-site"})
+	if cross.Code != http.StatusForbidden {
+		t.Errorf("cross-site POST = %d, want 403", cross.Code)
+	}
+	// Same-origin POST gets past CSRF and reaches the mux (405: / is GET-only).
+	same := do(t, h, http.MethodPost, "/", map[string]string{"Sec-Fetch-Site": "same-origin"})
+	if same.Code != http.StatusMethodNotAllowed {
+		t.Errorf("same-origin POST = %d, want 405", same.Code)
 	}
 }

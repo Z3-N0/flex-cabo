@@ -11,6 +11,7 @@ import (
 	"github.com/Z3-N0/flex-cabo/internal/config"
 	"github.com/Z3-N0/flex-cabo/internal/server"
 	"github.com/Z3-N0/flex-cabo/internal/web"
+	"github.com/Z3-N0/flex-cabo/internal/web/session"
 )
 
 // Start builds the app and runs the HTTP server until ctx is cancelled.
@@ -21,7 +22,10 @@ func Start(ctx context.Context, logger *flexlog.Logger, appCfg *config.App, infr
 		return apperr.New(op, errcode.EInternal, "create data dir", err)
 	}
 
-	handler, err := web.New(logger)
+	sessions := session.NewManager(appCfg.SessionTTL.Duration)
+	go sessions.Run(ctx) // cleanup loop; stops when ctx is cancelled
+
+	handler, err := web.New(logger, sessions)
 	if err != nil {
 		return err
 	}
