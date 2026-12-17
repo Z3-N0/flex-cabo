@@ -77,7 +77,12 @@ Build tasks use [mage](https://magefile.org), pinned as a Go tool, so nothing ne
 go tool mage          # fmt, vet, lint, test: the same checks CI runs
 go tool mage -l       # list all targets
 go tool mage build    # build ./flex-cabo with the version from git
+go tool mage css      # build the stylesheet (the other targets do this first)
 ```
+
+The stylesheet is built with the [Tailwind CSS](https://tailwindcss.com) standalone CLI. The first run downloads the pinned version (~110 MB) into `.cache/` and checks it against the release's SHA-256 sums. The CSS is compiled into the binary, so a fresh clone needs `go tool mage css` once before plain `go build` or `go test` work.
+
+The Nunito font is licensed under the [SIL Open Font License](internal/web/ui/assets/fonts/OFL.txt).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 

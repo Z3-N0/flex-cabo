@@ -21,16 +21,13 @@ const (
 	pagesGlob    = "ui/templates/pages/*.html"
 )
 
-// renderer holds one parsed template set per page (base + that page), so
-// each page can define its own "title" and "content" blocks.
+// renderer holds one parsed template set per page (base + that page)
 type renderer struct {
-	pages  map[string]*template.Template // "home" -> base.html + fragments/home.html
+	pages  map[string]*template.Template
 	bundle *i18n.Bundle
 	logger *flexlog.Logger
 }
 
-// newRenderer parses every page at startup, so a broken template stops the
-// app instead of turning into a 500 later.
 func newRenderer(bundle *i18n.Bundle, logger *flexlog.Logger) (*renderer, error) {
 	const op = "web.newRenderer"
 
@@ -53,18 +50,15 @@ func newRenderer(bundle *i18n.Bundle, logger *flexlog.Logger) (*renderer, error)
 	return rd, nil
 }
 
-// view is "." inside every template.
 type view struct {
 	Lang string
-	Data any // page-specific data, nil for home
+	Data any
 
 	loc    *i18n.Localizer
-	ctx    context.Context // lives for one request only
+	ctx    context.Context
 	logger *flexlog.Logger
 }
 
-// T returns the translated message. A missing ID is logged and the ID itself
-// is shown, so a typo is visible on the page instead of crashing it.
 func (v view) T(id string) string {
 	s, err := v.loc.Localize(&i18n.LocalizeConfig{MessageID: id})
 	if err != nil {

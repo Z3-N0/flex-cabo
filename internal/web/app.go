@@ -12,10 +12,11 @@ import (
 type app struct {
 	logger *flexlog.Logger
 	views  *renderer
+	assets http.Handler
 }
 
-// New builds the app's HTTP handler. It fails if templates or translations
-// can't be loaded.
+// New builds the app's HTTP handler. It fails if templates, translations or
+// assets can't be loaded.
 func New(logger *flexlog.Logger) (http.Handler, error) {
 	bundle, err := newBundle()
 	if err != nil {
@@ -26,7 +27,12 @@ func New(logger *flexlog.Logger) (http.Handler, error) {
 		return nil, err
 	}
 
-	a := &app{logger: logger, views: views}
+	assetsHandler, err := assets()
+	if err != nil {
+		return nil, err
+	}
+
+	a := &app{logger: logger, views: views, assets: assetsHandler}
 	mux := http.NewServeMux()
 	a.routes(mux)
 

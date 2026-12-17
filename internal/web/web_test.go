@@ -1,6 +1,7 @@
 package web
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -11,7 +12,7 @@ import (
 )
 
 func testLogger() *flexlog.Logger {
-	return flexlog.New(flexlog.WithLevel(flexlog.LevelDisabled))
+	return flexlog.New(flexlog.WithSink(flexlog.NewWriterSink(io.Discard)))
 }
 
 func newTestApp(t *testing.T) http.Handler {
@@ -54,8 +55,9 @@ func TestHome(t *testing.T) {
 	for _, want := range []string{
 		`<html lang="en">`,
 		"<title>Play Cabo with friends · FlexCabo</title>",
-		`<main id="main">`,
-		"<h1>Play Cabo with friends</h1>",
+		`<main id="main"`,
+		"Play Cabo with friends</h1>",
+		`<link rel="stylesheet" href="/assets/css/app.css"`,
 	} {
 		if !strings.Contains(b, want) {
 			t.Errorf("body missing %q\n%s", want, b)
@@ -118,5 +120,43 @@ func TestUnknownPageIs500(t *testing.T) {
 	rd.page(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil), "nope", http.StatusOK, nil)
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("status = %d, want 500", rec.Code)
+	}
+}
+
+func TestAssets(t *testing.T) {
+	h := newTestApp(t)
+	tests := []struct {
+		name, target string
+		wantStatus   int
+		wantType     string
+	}{
+		{"stylesheet", "/assets/css/app.css", http.StatusOK, "text/css; charset=utf-8"},
+		{"font", "/assets/fonts/nunito-latin-wght-normal.woff2", http.StatusOK, "font/woff2"},
+		{"font licence", "/assets/fonts/OFL.txt", http.StatusOK, "text/plain; charset=utf-8"},
+		{"missing file", "/assets/nope.css", http.StatusNotFound, ""},
+		{"no directory listing", "/assets/fonts/", http.StatusNotFound, ""},
+		{"no root listing", "/assets/", http.StatusNotFound, ""},
+		// ServeMux cleans the path first and redirects to /embed.go, which is a 404.
+		{"no escaping the folder", "/assets/../embed.go", http.StatusTemporaryRedirect, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			resp := do(t, h, http.MethodGet, tt.target, nil)
+			if resp.Code != tt.wantStatus {
+				t.Fatalf("status = %d, want %d", resp.Code, tt.wantStatus)
+			}
+			if tt.wantStatus != http.StatusOK {
+				return
+			}
+			if ct := resp.Header().Get("Content-Type"); ct != tt.wantType {
+				t.Errorf("Content-Type = %q, want %q", ct, tt.wantType)
+			}
+			if cc := resp.Header().Get("Cache-Control"); cc != "no-cache" {
+				t.Errorf("Cache-Control = %q, want no-cache", cc)
+			}
+			if resp.Body.Len() == 0 {
+				t.Error("empty body")
+			}
+		})
 	}
 }

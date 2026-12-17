@@ -15,7 +15,7 @@ import (
 )
 
 func testLogger() *flexlog.Logger {
-	return flexlog.New(flexlog.WithLevel(flexlog.LevelDisabled))
+	return flexlog.New(flexlog.WithSink(flexlog.NewWriterSink(io.Discard)))
 }
 
 func testTimeouts(shutdown time.Duration) config.Timeouts {

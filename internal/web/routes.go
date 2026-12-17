@@ -7,4 +7,6 @@ func (a *app) routes(mux *http.ServeMux) {
 	// {$} matches exactly "/"; plain "/" would match every path.
 	// "GET" also allows HEAD; other methods get 405.
 	mux.HandleFunc("GET /{$}", a.home)
+	// Trailing slash: matches everything under /assets/.
+	mux.Handle("GET /assets/", a.assets)
 }

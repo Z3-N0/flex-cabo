@@ -37,3 +37,7 @@ logs/
 # Build output
 /flex-cabo
 dist/
+
+# Tailwind CLI download and generated CSS
+.cache/
+internal/web/ui/assets/css/app.css

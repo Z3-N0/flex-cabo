@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -10,7 +11,7 @@ import (
 )
 
 func testLogger() *flexlog.Logger {
-	return flexlog.New(flexlog.WithLevel(flexlog.LevelDisabled))
+	return flexlog.New(flexlog.WithSink(flexlog.NewWriterSink(io.Discard)))
 }
 
 func newReq(t *testing.T) *http.Request {
