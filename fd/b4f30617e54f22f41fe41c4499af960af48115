@@ -1,0 +1,59 @@
+internal/store/migrate.go
+  h_7b60101b83264f 1-11,15,20-21,25,37,46,57,67,71,73,82
+  s_11bbe34faebbea::t_2e9a576312d991 12-14,16-19,22-24,26-36,38-45,47-56,58-66,68-70,72,74-81
+internal/apperr/errcode/errcode.go
+  s_11bbe34faebbea::t_2e9a576312d991 14-18
+internal/store/db/models.go
+  s_11bbe34faebbea::t_2e9a576312d991 1-12
+internal/store/queries/users.sql
+  s_11bbe34faebbea::t_2e9a576312d991 1
+  h_7b60101b83264f 2-6
+internal/store/migrations/0001_users.sql
+  s_11bbe34faebbea::t_2e9a576312d991 1-6
+internal/store/store_test.go
+  s_11bbe34faebbea::t_67df9ed7124478 1-79
+internal/store/db/users.sql.go
+  s_11bbe34faebbea::t_2e9a576312d991 1-49
+go.mod
+  s_11bbe34faebbea::t_2e9a576312d991 11
+  s_11bbe34faebbea::t_99c3bb79f4140e 15-19,22,24-26
+internal/store/sqlc.yaml
+  h_7b60101b83264f 1-9
+internal/store/users_test.go
+  s_11bbe34faebbea::t_67df9ed7124478 1-50
+internal/store/users.go
+  s_11bbe34faebbea::t_2e9a576312d991 1-52
+internal/apperr/errcode/errcode_string.go
+  s_11bbe34faebbea::t_2e9a576312d991 17-21,24,26
+internal/server/daemon/daemon.go
+  s_11bbe34faebbea::t_67df9ed7124478 6,14,27-35
+  s_11bbe34faebbea::t_3387e308ca9b64 36
+internal/store/store.go
+  s_11bbe34faebbea::t_2e9a576312d991 1,4-5,10,12-15,17-20,23-25,27-28,30-31,34-35,37-38,40-44,47-50,52-53,55,57-60
+  h_7b60101b83264f 2-3,6-9,11,16,21-22,26,29,32-33,36,39,45-46,51,54,56,61-62
+internal/store/db/db.go
+  s_11bbe34faebbea::t_2e9a576312d991 1-31
+go.sum
+  s_11bbe34faebbea::t_babbba76fe983f 5-6,9-10,13-16,19-22,25-26,33-34,41-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdb4f30617e54f22f41fe41c4499af960af48115",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_11bbe34faebbea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "793dd864-674e-411c-b6b4-a6a3beb06be5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
