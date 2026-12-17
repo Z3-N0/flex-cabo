@@ -1,0 +1,84 @@
+internal/auth/password_test.go
+  s_11bbe34faebbea::t_6018e71f37fec0 23-24
+  s_11bbe34faebbea::t_a9545f32378187 1-22,25-51
+go.mod
+  s_11bbe34faebbea::t_dc84b4e06afaa4 10
+  s_11bbe34faebbea::t_a9545f32378187 11,23
+internal/web/app.go
+  s_11bbe34faebbea::t_14af9f30ae3188 8,19,24,39
+internal/web/render.go
+  s_11bbe34faebbea::t_14af9f30ae3188 17,55-57,73-76,92-99,103,112,116-139
+internal/web/web_test.go
+  s_11bbe34faebbea::t_90a84785cb01d9 7,15,23-32,35
+  s_11bbe34faebbea::t_50e6ff7f2752ed 151
+internal/web/home.go
+  s_11bbe34faebbea::t_14af9f30ae3188 3-4,6-9,11-14
+internal/web/routes.go
+  s_11bbe34faebbea::t_14af9f30ae3188 6,8-10,12-13,15-26
+internal/web/ui/templates/base.html
+  s_11bbe34faebbea::t_7943bfb4707deb 19
+  s_11bbe34faebbea::t_6c63735cb0ac03 8-18,22,24-47,52-58
+internal/server/daemon/daemon.go
+  s_11bbe34faebbea::t_14af9f30ae3188 40
+internal/web/session/session_test.go
+  s_11bbe34faebbea::t_d7aadee2162ff5 16,28,36,61,71,85,95,120
+internal/web/embed.go
+  s_11bbe34faebbea::t_50e6ff7f2752ed 9
+internal/web/session/middleware_test.go
+  s_11bbe34faebbea::t_d7aadee2162ff5 56
+internal/web/session/session.go
+  s_11bbe34faebbea::t_d7aadee2162ff5 20,39-40,44
+internal/web/lobby.go
+  s_11bbe34faebbea::t_14af9f30ae3188 1-8
+internal/auth/password.go
+  s_11bbe34faebbea::t_a9545f32378187 1-66,68-69,71,73-85
+  s_11bbe34faebbea::t_6018e71f37fec0 67,70,72
+internal/web/guards.go
+  s_11bbe34faebbea::t_14af9f30ae3188 1-29
+internal/web/auth.go
+  s_11bbe34faebbea::t_14af9f30ae3188 1-111,113-115,118-142
+  s_11bbe34faebbea::t_dc84b4e06afaa4 112,116-117
+internal/web/auth_test.go
+  s_11bbe34faebbea::t_acdffdb30caa39 87
+  s_11bbe34faebbea::t_90a84785cb01d9 1-86,88-132,135-169,171-176,180,187-231
+  s_11bbe34faebbea::t_449847dbd56e95 133-134
+  s_11bbe34faebbea::t_dc84b4e06afaa4 170,177-179,181-186
+internal/store/users.go
+  s_11bbe34faebbea::t_d7aadee2162ff5 23-25,28-29,31
+  s_11bbe34faebbea::t_dc84b4e06afaa4 26-27
+go.sum
+  s_11bbe34faebbea::t_151235118a08e1 29-30,35-36,38-39
+internal/web/resources/i18n/active.en.json
+  s_11bbe34faebbea::t_6a766fae8a0103 3-7,9-31
+internal/web/ui/assets/js/htmx.min.js
+  s_11bbe34faebbea::t_dc669ce3bb910c 1
+internal/web/ui/templates/pages/home.html
+  s_11bbe34faebbea::t_1475b33b8c433f 6-9
+internal/web/ui/templates/pages/lobby.html
+  s_11bbe34faebbea::t_f0acc6bf7130d9 1-6
+internal/web/ui/templates/pages/login.html
+  s_11bbe34faebbea::t_78bb0c3868f832 1-20
+internal/web/ui/templates/pages/register.html
+  s_11bbe34faebbea::t_3556e699253808 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d708d04b4439ef301a0aa5bfaabc9707280da755",
+  "prompts": {},
+  "humans": {
+    "h_7b60101b83264f": {
+      "author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_11bbe34faebbea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "793dd864-674e-411c-b6b4-a6a3beb06be5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Z3-N0 <saravanpramesh@gmail.com>"
+    }
+  }
+}
