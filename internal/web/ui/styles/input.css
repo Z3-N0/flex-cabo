@@ -1,0 +1,16 @@
+/* source(none): only scan what @source lists, not every file in the repo. */
+@import "tailwindcss" source(none);
+@source "../templates";
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000; /* variable font: one file covers all weights */
+  font-display: swap; /* show the system font until Nunito loads, never invisible text */
+  src: url("/assets/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  /* font-sans = Nunito, falling back to the system font. */
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}

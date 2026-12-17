@@ -12,6 +12,7 @@ import (
 	"github.com/Z3-N0/flexlog/v2"
 
 	"github.com/Z3-N0/flex-cabo/internal/config"
+	"github.com/Z3-N0/flex-cabo/internal/server/daemon"
 )
 
 // version is overwritten at release time via -ldflags "-X main.version=...".
@@ -67,8 +68,7 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	logger.Info(ctx, "starting flex-cabo", "version", version, "listenAddr", appConfig.ListenAddr)
+	logger.Info(ctx, "starting flex-cabo", "version", version)
 
-	// next: return daemon.Start(ctx, logger, appConfig, infraConfig)
-	return nil
+	return daemon.Start(ctx, logger, appConfig, infraConfig)
 }

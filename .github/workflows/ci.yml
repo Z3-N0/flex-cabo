@@ -25,6 +25,15 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: tailwind-${{ runner.os }}-${{ hashFiles('magefiles/magefile.go') }}
+
+      # The app embeds app.css, so it must exist before anything compiles Go code.
+      - name: Build CSS
+        run: go tool mage css
+
       - name: Check go mod tidy
         run: |
           go mod tidy
@@ -48,6 +57,15 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: tailwind-${{ runner.os }}-${{ hashFiles('magefiles/magefile.go') }}
+
+      # The app embeds app.css, so it must exist before anything compiles Go code.
+      - name: Build CSS
+        run: go tool mage css
 
       - uses: golangci/golangci-lint-action@v9
         with:

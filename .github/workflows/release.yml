@@ -20,6 +20,15 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: tailwind-${{ runner.os }}-${{ hashFiles('magefiles/magefile.go') }}
+
+      # The app embeds app.css, so it must exist before anything compiles Go code.
+      - name: Build CSS
+        run: go tool mage css
+
       - name: Test
         run: go test -race ./...
 
