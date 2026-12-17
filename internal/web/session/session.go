@@ -17,6 +17,7 @@ const cleanupInterval = 10 * time.Minute
 type Session struct {
 	ID        string
 	UserID    int64
+	UserName  string // shown in the header without a DB query per request
 	ExpiresAt time.Time
 }
 
@@ -35,11 +36,12 @@ func NewManager(ttl time.Duration) *Manager {
 	return &Manager{sessions: make(map[string]Session), ttl: ttl}
 }
 
-// Create starts a new session for userID with a fresh random ID.
-func (m *Manager) Create(userID int64) Session {
+// Create starts a new session for a user with a fresh random ID.
+func (m *Manager) Create(userID int64, userName string) Session {
 	s := Session{
 		ID:        rand.Text(), // 26 chars, ~130 bits from crypto/rand
 		UserID:    userID,
+		UserName:  userName,
 		ExpiresAt: time.Now().Add(m.ttl),
 	}
 

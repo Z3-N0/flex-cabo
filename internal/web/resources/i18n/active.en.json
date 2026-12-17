@@ -1,5 +1,32 @@
 {
   "app.name": "FlexCabo",
+
+  "nav.login": "Log in",
+  "nav.register": "Sign up",
+  "nav.logout": "Log out",
+
   "home.title": "Play Cabo with friends",
-  "home.intro": "A card game filled with memory and bluffing. Get your hand as low as possible or get rid of all your cards to call Cabo!"
+  "home.intro": "A card game filled with memory and bluffing. Get your hand as low as possible or get rid of all your cards to call Cabo!",
+
+  "form.name": "Name",
+  "form.name.hint": "3–20 characters: letters, numbers, _ or -",
+  "form.name.invalid": "Use 3–20 characters: letters, numbers, _ or -.",
+  "form.name.taken": "That name is already taken.",
+  "form.password": "Password",
+  "form.password.hint": "At least 12 characters.",
+  "form.password.tooShort": "Use at least 12 characters.",
+  "form.password.tooLong": "Use at most 128 characters.",
+
+  "login.title": "Log in",
+  "login.submit": "Log in",
+  "login.failed": "Wrong name or password.",
+  "login.noAccount": "No account yet?",
+
+  "register.title": "Create an account",
+  "register.submit": "Create account",
+  "register.haveAccount": "Already have an account?",
+
+  "lobby.title": "Lobby",
+  "lobby.welcome": "Welcome",
+  "lobby.intro": "Game rooms will show up here."
 }

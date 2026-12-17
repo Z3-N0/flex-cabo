@@ -37,7 +37,7 @@ func Start(ctx context.Context, logger *flexlog.Logger, appCfg *config.App, infr
 	sessions := session.NewManager(appCfg.SessionTTL.Duration)
 	go sessions.Run(ctx) // cleanup loop; stops when ctx is cancelled
 
-	handler, err := web.New(logger, sessions)
+	handler, err := web.New(logger, sessions, st)
 	if err != nil {
 		return err
 	}

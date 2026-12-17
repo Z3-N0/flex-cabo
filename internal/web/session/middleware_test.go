@@ -53,7 +53,7 @@ func TestLoadNoCookie(t *testing.T) {
 
 func TestLoadValidCookie(t *testing.T) {
 	m := NewManager(time.Hour)
-	s := m.Create(7)
+	s := m.Create(7, "name")
 
 	rec, got, ok := serve(t, m, &http.Cookie{Name: CookieName, Value: s.ID})
 	if !ok || got.UserID != 7 {

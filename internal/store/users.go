@@ -20,9 +20,15 @@ type User = db.User
 
 // CreateUser stores a new user. A taken name (case-insensitive) is EConflict.
 func (s *Store) CreateUser(ctx context.Context, name, pwHash string) (User, error) {
-	const op = "store.CreateUser"
+	return createUser(ctx, s.q, name, pwHash)
+}
 
-	u, err := s.q.CreateUser(ctx, db.CreateUserParams{
+// createUser takes the queries to use, so a future transaction can pass its
+// own (q.WithTx) instead of s.q.
+func createUser(ctx context.Context, q *db.Queries, name, pwHash string) (User, error) {
+	const op = "store.createUser"
+
+	u, err := q.CreateUser(ctx, db.CreateUserParams{
 		Name:      name,
 		PwHash:    pwHash,
 		CreatedAt: time.Now().Unix(),

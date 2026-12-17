@@ -13,7 +13,7 @@ import (
 
 func TestCreateGet(t *testing.T) {
 	m := NewManager(time.Hour)
-	s := m.Create(42)
+	s := m.Create(42, "name")
 
 	if s.ID == "" || s.UserID != 42 {
 		t.Fatalf("Create = %+v", s)
@@ -25,7 +25,7 @@ func TestCreateGet(t *testing.T) {
 	if _, ok := m.Get("unknown"); ok {
 		t.Fatal("Get(unknown) found a session")
 	}
-	if m.Create(42).ID == s.ID {
+	if m.Create(42, "name").ID == s.ID {
 		t.Fatal("two sessions got the same ID")
 	}
 }
@@ -33,7 +33,7 @@ func TestCreateGet(t *testing.T) {
 func TestExpiry(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		m := NewManager(time.Hour)
-		s := m.Create(1)
+		s := m.Create(1, "name")
 
 		time.Sleep(59 * time.Minute)
 		if _, ok := m.Get(s.ID); !ok {
@@ -58,7 +58,7 @@ func TestExpiry(t *testing.T) {
 
 func TestDestroy(t *testing.T) {
 	m := NewManager(time.Hour)
-	s := m.Create(1)
+	s := m.Create(1, "name")
 	m.Destroy(s.ID)
 	if _, ok := m.Get(s.ID); ok {
 		t.Fatal("session survived Destroy")
@@ -68,7 +68,7 @@ func TestDestroy(t *testing.T) {
 
 func TestGetReturnsCopy(t *testing.T) {
 	m := NewManager(time.Hour)
-	s := m.Create(1)
+	s := m.Create(1, "name")
 
 	got, _ := m.Get(s.ID)
 	got.UserID = 999
@@ -82,7 +82,7 @@ func TestGetReturnsCopy(t *testing.T) {
 func TestRunDeletesExpired(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		m := NewManager(time.Hour)
-		old := m.Create(1)
+		old := m.Create(1, "name")
 
 		ctx, cancel := context.WithCancel(t.Context())
 		done := make(chan struct{})
@@ -92,7 +92,7 @@ func TestRunDeletesExpired(t *testing.T) {
 		}()
 
 		time.Sleep(50 * time.Minute)
-		fresh := m.Create(2) // expires at 1h50m
+		fresh := m.Create(2, "name") // expires at 1h50m
 		time.Sleep(20 * time.Minute)
 		synctest.Wait() // let the cleanup goroutine finish its tick
 
@@ -117,7 +117,7 @@ func TestConcurrentUse(t *testing.T) {
 	var wg sync.WaitGroup
 	for i := range 50 {
 		wg.Go(func() {
-			s := m.Create(int64(i))
+			s := m.Create(int64(i), "name")
 			m.Get(s.ID)
 			m.deleteExpired()
 			m.Destroy(s.ID)

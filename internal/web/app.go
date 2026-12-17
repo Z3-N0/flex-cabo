@@ -5,6 +5,7 @@ import (
 
 	"github.com/Z3-N0/flexlog/v2"
 
+	"github.com/Z3-N0/flex-cabo/internal/store"
 	"github.com/Z3-N0/flex-cabo/internal/web/middleware"
 	"github.com/Z3-N0/flex-cabo/internal/web/session"
 )
@@ -15,11 +16,12 @@ type app struct {
 	views    *renderer
 	assets   http.Handler
 	sessions *session.Manager
+	store    *store.Store
 }
 
 // New builds the app's HTTP handler. It fails if templates, translations or
 // assets can't be loaded.
-func New(logger *flexlog.Logger, sessions *session.Manager) (http.Handler, error) {
+func New(logger *flexlog.Logger, sessions *session.Manager, st *store.Store) (http.Handler, error) {
 	bundle, err := newBundle()
 	if err != nil {
 		return nil, err
@@ -34,7 +36,7 @@ func New(logger *flexlog.Logger, sessions *session.Manager) (http.Handler, error
 		return nil, err
 	}
 
-	a := &app{logger: logger, views: views, assets: assetsHandler, sessions: sessions}
+	a := &app{logger: logger, views: views, assets: assetsHandler, sessions: sessions, store: st}
 	mux := http.NewServeMux()
 	a.routes(mux)
 
