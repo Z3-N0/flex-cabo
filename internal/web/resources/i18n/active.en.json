@@ -16,6 +16,7 @@
   "form.password.hint": "At least 12 characters.",
   "form.password.tooShort": "Use at least 12 characters.",
   "form.password.tooLong": "Use at most 128 characters.",
+  "form.tooManyAttempts": "Too many attempts. Please try again later.",
 
   "login.title": "Log in",
   "login.submit": "Log in",

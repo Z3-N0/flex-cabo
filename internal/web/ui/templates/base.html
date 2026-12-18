@@ -10,11 +10,11 @@
       includeIndicatorStyles: false  htmx would inject an inline <style>, which CSP blocks
       historyCacheSize: 0            back button re-fetches the page, never shows a stale snapshot
       allowEval / allowScriptTags    no eval, no scripts from responses
-      responseHandling               also swap 422 (form errors); other 4xx/5xx are errors
+      responseHandling               also swap 422 (form errors) and 429; other 4xx/5xx are errors
     -->
     <meta
       name="htmx-config"
-      content='{"includeIndicatorStyles":false,"historyCacheSize":0,"allowEval":false,"allowScriptTags":false,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'
+      content='{"includeIndicatorStyles":false,"historyCacheSize":0,"allowEval":false,"allowScriptTags":false,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"429","swap":true},{"code":"[45]..","swap":false,"error":true}]}'
     />
     <link rel="icon" href="data:," />
     <link rel="preload" href="/assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />

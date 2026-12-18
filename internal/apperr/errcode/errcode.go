@@ -16,6 +16,7 @@ const (
 	EStoreQueryFailed
 	ENotFound
 	EConflict
+	ERateLimitInvalid
 )
 
 func (ec ErrCode) ErrorCode() uint32 {

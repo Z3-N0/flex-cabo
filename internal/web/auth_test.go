@@ -1,6 +1,7 @@
 package web
 
 import (
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/cookiejar"
@@ -23,6 +24,7 @@ type browser struct {
 	t      *testing.T
 	base   string
 	client *http.Client
+	ip     string // sent as CF-Connecting-IP if set
 }
 
 func newBrowser(t *testing.T, st *store.Store) *browser {
@@ -58,6 +60,9 @@ func (b *browser) do(method, path string, form url.Values, htmx bool) (int, stri
 	}
 	if htmx {
 		req.Header.Set("HX-Request", "true")
+	}
+	if b.ip != "" {
+		req.Header.Set("CF-Connecting-IP", b.ip)
 	}
 	resp, err := b.client.Do(req)
 	if err != nil {
@@ -149,8 +154,10 @@ func TestRegisterValidation(t *testing.T) {
 		{"password too short", "alice", "elevenchars", "at least 12"},
 		{"password too long", "alice", strings.Repeat("x", 129), "at most 128"},
 	}
-	for _, tt := range tests {
+	for i, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// One IP per case to stay under the register limit.
+			b.ip = fmt.Sprintf("203.0.113.%d", i+1)
 			code, _, body := b.do("POST", "/register", creds(tt.user, tt.pw), true)
 			if code != http.StatusUnprocessableEntity || !strings.Contains(body, tt.wantMsg) {
 				t.Fatalf("= %d, want 422 with %q:\n%s", code, tt.wantMsg, body)
@@ -162,6 +169,7 @@ func TestRegisterValidation(t *testing.T) {
 	}
 
 	// 12 characters, any kind, is enough.
+	b.ip = "203.0.113.100"
 	if code, _, _ := b.do("POST", "/register", creds("alice", "twelve chars"), false); code != http.StatusSeeOther {
 		t.Fatalf("12-char password rejected: %d", code)
 	}
@@ -227,5 +235,68 @@ func TestLogoutIsPostOnly(t *testing.T) {
 	b := newBrowser(t, testStore(t))
 	if code, _, _ := b.do("GET", "/logout", nil, false); code != http.StatusMethodNotAllowed {
 		t.Fatalf("GET /logout = %d, want 405", code)
+	}
+}
+
+func TestAuthIsRateLimitedPerIP(t *testing.T) {
+	tests := []struct {
+		path       string
+		allowed    int
+		retryAfter string
+		form       func(i int) url.Values
+	}{
+		{"/login", loginBurst, "12", func(int) url.Values { return creds("nobody", goodPassword) }},
+		{"/register", registerBurst, "1200", func(i int) url.Values { return creds(fmt.Sprintf("user%d", i), "short") }},
+	}
+	for _, tt := range tests {
+		t.Run(tt.path, func(t *testing.T) {
+			b := newBrowser(t, testStore(t))
+			b.ip = "203.0.113.1"
+
+			for i := range tt.allowed {
+				if code, _, _ := b.do("POST", tt.path, tt.form(i), true); code != http.StatusUnprocessableEntity {
+					t.Fatalf("attempt %d = %d, want 422 (not limited yet)", i+1, code)
+				}
+			}
+
+			req, err := http.NewRequestWithContext(t.Context(), "POST", b.base+tt.path, strings.NewReader(tt.form(99).Encode()))
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			req.Header.Set("HX-Request", "true")
+			req.Header.Set("CF-Connecting-IP", b.ip)
+			resp, err := b.client.Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer func() { _ = resp.Body.Close() }()
+			raw, _ := io.ReadAll(resp.Body)
+
+			if resp.StatusCode != http.StatusTooManyRequests {
+				t.Fatalf("over limit = %d, want 429", resp.StatusCode)
+			}
+			if got := resp.Header.Get("Retry-After"); got != tt.retryAfter {
+				t.Fatalf("Retry-After = %q, want %q", got, tt.retryAfter)
+			}
+			if !strings.Contains(string(raw), "Too many attempts") {
+				t.Fatalf("message missing:\n%s", raw)
+			}
+
+			b.ip = "203.0.113.2"
+			if code, _, _ := b.do("POST", tt.path, tt.form(100), true); code != http.StatusUnprocessableEntity {
+				t.Fatalf("other IP = %d, want 422", code)
+			}
+		})
+	}
+}
+
+func TestLoginPageIsNotRateLimited(t *testing.T) {
+	b := newBrowser(t, testStore(t))
+	b.ip = "203.0.113.1"
+	for i := range loginBurst + 3 {
+		if code, _, _ := b.do("GET", "/login", nil, false); code != http.StatusOK {
+			t.Fatalf("GET %d = %d, want 200", i+1, code)
+		}
 	}
 }

@@ -16,9 +16,10 @@ func (a *app) routes(mux *http.ServeMux) {
 	// Guests only: logged-in users are sent to the lobby.
 	guest := func(h http.HandlerFunc) http.Handler { return load(a.guestOnly(h)) }
 	mux.Handle("GET /login", guest(a.loginPage))
-	mux.Handle("POST /login", guest(a.login))
+	// Only POSTs are limited, after guestOnly.
+	mux.Handle("POST /login", guest(a.limited(a.loginLimit, "login", a.login)))
 	mux.Handle("GET /register", guest(a.registerPage))
-	mux.Handle("POST /register", guest(a.register))
+	mux.Handle("POST /register", guest(a.limited(a.registerLimit, "register", a.register)))
 
 	// Logged in only: guests are sent to /login.
 	user := func(h http.HandlerFunc) http.Handler { return load(a.requireUser(h)) }

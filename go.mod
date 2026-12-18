@@ -9,6 +9,7 @@ require (
 	github.com/nicksnyder/go-i18n/v2 v2.7.0
 	golang.org/x/crypto v0.62.0
 	golang.org/x/text v0.45.0
+	golang.org/x/time v0.16.0
 	modernc.org/sqlite v1.64.0
 )
 
