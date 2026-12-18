@@ -3,4 +3,8 @@
 {{define "content"}}
 <h1 class="text-4xl font-black tracking-tight">{{.T "home.title"}}</h1>
 <p class="mt-4 text-lg text-stone-600">{{.T "home.intro"}}</p>
+<div class="mt-8 flex gap-3">
+  <a href="/register" class="rounded-lg bg-stone-900 px-5 py-2.5 font-bold text-white hover:bg-stone-700">{{.T "nav.register"}}</a>
+  <a href="/login" class="rounded-lg border border-stone-300 px-5 py-2.5 font-bold hover:bg-stone-100">{{.T "nav.login"}}</a>
+</div>
 {{end}}

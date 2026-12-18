@@ -5,12 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{{template "title" .}} · {{.T "app.name"}}</title>
+    <!--
+      htmx settings. A meta tag, not a script, so CSP doesn't block it.
+      includeIndicatorStyles: false  htmx would inject an inline <style>, which CSP blocks
+      historyCacheSize: 0            back button re-fetches the page, never shows a stale snapshot
+      allowEval / allowScriptTags    no eval, no scripts from responses
+      responseHandling               also swap 422 (form errors) and 429; other 4xx/5xx are errors
+    -->
+    <meta
+      name="htmx-config"
+      content='{"includeIndicatorStyles":false,"historyCacheSize":0,"allowEval":false,"allowScriptTags":false,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"429","swap":true},{"code":"[45]..","swap":false,"error":true}]}'
+    />
+    <link rel="icon" href="data:," />
     <link rel="preload" href="/assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/app.css" />
+    <script src="/assets/js/htmx.min.js" defer></script>
   </head>
-  <body class="min-h-dvh bg-stone-50 font-sans text-stone-900 antialiased">
-    <header class="border-b border-stone-200 px-6 py-4 text-xl font-extrabold tracking-tight">{{.T "app.name"}}</header>
+  <!--
+    hx-boost turns links and forms into htmx requests. The server answers those
+    with just the page content, which replaces #main; the URL updates as usual.
+  -->
+  <body
+    class="min-h-dvh bg-stone-50 font-sans text-stone-900 antialiased"
+    hx-boost="true"
+    hx-target="#main"
+    hx-swap="innerHTML"
+  >
+    <header class="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+      <a href="/" class="text-xl font-extrabold tracking-tight">{{.T "app.name"}}</a>
+      <nav class="flex items-center gap-4 text-sm font-semibold">
+        {{if .UserName}}
+        <span class="text-stone-500">{{.UserName}}</span>
+        <form method="post" action="/logout">
+          <button type="submit" class="rounded-md px-3 py-1.5 hover:bg-stone-200">{{.T "nav.logout"}}</button>
+        </form>
+        {{else}}
+        <a href="/login" class="rounded-md px-3 py-1.5 hover:bg-stone-200">{{.T "nav.login"}}</a>
+        <a href="/register" class="rounded-md bg-stone-900 px-3 py-1.5 text-white hover:bg-stone-700">{{.T "nav.register"}}</a>
+        {{end}}
+      </nav>
+    </header>
     <main id="main" class="mx-auto max-w-2xl px-6 py-12">{{template "content" .}}</main>
   </body>
 </html>
 {{end}}
+
+{{/* What htmx gets: htmx moves the <title> into the document, the rest goes into #main. */}}
+{{define "fragment"}}<title>{{template "title" .}} · {{.T "app.name"}}</title>
+{{template "content" .}}{{end}}
+
+{{/* Shared form pieces. */}}
+{{define "field-error"}}{{with .}}<p class="mt-1 text-sm text-red-700">{{.}}</p>{{end}}{{end}}

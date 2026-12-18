@@ -11,6 +11,12 @@ const (
 	EServerListenFailed
 	EServerShutdownFailed
 	EWebInitFailed
+	EStoreOpenFailed
+	EStoreMigrateFailed
+	EStoreQueryFailed
+	ENotFound
+	EConflict
+	ERateLimitInvalid
 )
 
 func (ec ErrCode) ErrorCode() uint32 {

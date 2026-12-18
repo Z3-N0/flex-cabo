@@ -11,6 +11,8 @@ import (
 
 	"github.com/Z3-N0/flexlog/v2"
 
+	"github.com/Z3-N0/flex-cabo/internal/apperr"
+	"github.com/Z3-N0/flex-cabo/internal/apperr/errcode"
 	"github.com/Z3-N0/flex-cabo/internal/config"
 	"github.com/Z3-N0/flex-cabo/internal/server/daemon"
 )
@@ -26,6 +28,8 @@ func main() {
 }
 
 func run() error {
+	const op = "main.run"
+
 	appPath := flag.String("appconfig", config.DefaultAppPath, "path to app config JSON")
 	infraPath := flag.String("infraconfig", config.DefaultInfraPath, "path to infra config JSON")
 	showVersion := flag.Bool("version", false, "print version and exit")
@@ -46,11 +50,11 @@ func run() error {
 	}
 
 	if err := os.MkdirAll(infraConfig.LogDir, 0o750); err != nil {
-		return fmt.Errorf("create log dir: %w", err)
+		return apperr.New(op, errcode.EInternal, "create log dir "+infraConfig.LogDir, err)
 	}
 	fileSink, err := flexlog.NewFileSink(filepath.Join(infraConfig.LogDir, "cabo.log"))
 	if err != nil {
-		return fmt.Errorf("open log file: %w", err)
+		return apperr.New(op, errcode.EInternal, "open log file", err)
 	}
 
 	logger := flexlog.New(
